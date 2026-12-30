@@ -2,7 +2,7 @@ import difflib, json, os, subprocess, sys, time
 from pathlib import Path
 from openai import OpenAI, RateLimitError
 
-MODEL = "gemini-3.8-flash"
+MODEL = "openai/gpt-oss-120b"
 ROOT = Path("../MCP1").resolve()
 SKIP = {".git", "node_modules", "venv", ".venv", "__pycache__", ".pytest_cache"}
 SECRET_NAMES = ("secret", "credential", "id_rsa", "id_ed25519", ".pem", ".key")
@@ -139,8 +139,9 @@ def main():
     os.system("")  # enables colors on Windows
     if not ROOT.is_dir():
         sys.exit(f"Project folder not found: {ROOT}")
-    client = OpenAI(api_key=os.environ["GEMINI_API_KEY"],
-                    base_url="https://generativelanguage.googleapis.com/v1beta/openai/")
+    client = OpenAI(api_key=os.environ["GROQ_API_KEY"],
+                base_url="https://api.groq.com/openai/v1",
+                max_retries=0)
     messages = [{"role": "system", "content":
         "You fix bugs. Search and read relevant files, explain the cause, make a small "
         "fix with replace_text, then run tests."},
